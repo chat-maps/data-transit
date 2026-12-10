@@ -1,5 +1,5 @@
 {
-  "about": "Which GTFS feeds the frequency data comes from (tools/build-transit.mjs, or the 'Transit data' GitHub Action). catalog: the Mobility Database's list of feeds; every active one in these countries that downloads without a key is built, from the database's own copy. networks: for a feed (by its catalogue id), the OSM network or operator values that mean it, when its agency names don't say (the app matches routes to feeds by these, ignoring case). feeds: any feed not in the catalogue, as {id, name, url, networks}.",
+  "about": "Which GTFS feeds the frequency data comes from (build.mjs, or this repo's 'Transit data' GitHub Action). catalog: the Mobility Database's list of feeds; every active one in these countries that downloads without a key is built, from the database's own copy. networks: for a feed (by its catalogue id), the OSM network or operator values that mean it, when its agency names don't say (the app matches routes to feeds by these, ignoring case). feeds: any feed not in the catalogue, as {id, name, url, networks}.",
   "catalog": {
     "url": "https://files.mobilitydatabase.org/feeds_v2.csv",
     "countries": [
