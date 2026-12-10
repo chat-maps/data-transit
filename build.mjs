@@ -1,10 +1,11 @@
-// Builds data/transit/: how often each transit route runs, from GTFS feeds.
-// The app reads these small files to colour or pick routes by frequency
-// (OSM's interval tags are often missing). Which feeds: data/transit/feeds.json,
+// How often each transit route runs, from GTFS feeds: small JSON files that
+// Chat Maps (chat-maps/website, js/plugins/transit/gtfs.js) reads to colour
+// or pick routes by frequency (OSM's interval tags are often missing).
+// Which feeds: feeds.json,
 // mostly the Mobility Database's catalogue for some countries (every active
 // feed there that downloads without a key, from the database's own copy).
 //
-//   node tools/build-transit.mjs [feed-id ...] [--out dir]
+//   node build.mjs [feed-id ...] [--out dir]     (default: out/)
 //
 // For each feed: download the zip, pick a typical weekday, Saturday and Sunday
 // in the next three weeks (the days with the most trips, so not holidays),
@@ -21,11 +22,11 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync, mkdtempSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const root = new URL("../", import.meta.url);
+const root = new URL("./", import.meta.url);
 const args = process.argv.slice(2);
 const oi = args.indexOf("--out");
-const out = oi >= 0 ? args.splice(oi, 2)[1] : new URL("data/transit/", root).pathname;
-const config = JSON.parse(readFileSync(new URL("data/transit/feeds.json", root), "utf8"));
+const out = oi >= 0 ? args.splice(oi, 2)[1] : new URL("out/", root).pathname;
+const config = JSON.parse(readFileSync(new URL("feeds.json", root), "utf8"));
 const only = new Set(args);
 
 // Time bands, in minutes after midnight.
@@ -47,7 +48,7 @@ const routeType = (t) => ROUTE_TYPES[t] || EXTENDED[Math.floor(t / 100)] || "bus
 /**
  * The feeds to build: the catalogue's active ones in `countries` that need no
  * key, then any listed by hand; `networks` adds OSM names to a feed by id.
- * @param {object} config  data/transit/feeds.json
+ * @param {object} config  feeds.json
  * @param {string} catalogCSV  the Mobility Database's feeds_v2.csv
  */
 export function feedList(config, catalogCSV) {
