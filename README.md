@@ -1,6 +1,6 @@
 # data-transit
 
-How often transit routes run, built from agencies' open GTFS timetables, for [Chat Maps](https://maps.cldellow.com) ([chat-maps/website](https://github.com/chat-maps/website)). The app uses it to shade routes by frequency and to answer "frequent buses", since OSM's `interval` tags are often missing.
+How often transit routes run, built from agencies' open GTFS timetables, for [Chat Maps](https://www.furfle.com) ([chat-maps/website](https://github.com/chat-maps/website)). The app uses it to shade routes by frequency and to answer "frequent buses", since OSM's `interval` tags are often missing.
 
 ## Which feeds
 
