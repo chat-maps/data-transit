@@ -26,7 +26,7 @@ env:
   AWS_DEFAULT_REGION: auto
   AWS_REQUEST_CHECKSUM_CALCULATION: when_required
   AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
-  R2_ENDPOINT: https://ce5627cfc65c8b54d40bb91c0ba7298b.r2.cloudflarestorage.com
+  R2_ENDPOINT: https://8bff8eb260187c73b1cbd37122c44312.r2.cloudflarestorage.com
   BUCKET: chat-maps
 
 jobs:
@@ -66,7 +66,7 @@ jobs:
           site="s3://$BUCKET/site/transit"
           aws s3 sync out "$site/$version/" --content-type application/json --endpoint-url "$R2_ENDPOINT" --only-show-errors
           # The pointer last: a reader never sees it name a build not yet there.
-          jq -n --arg v "$version" --arg t "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '{version: $v, base: "https://chat-maps-r2.cldellow.com/site/transit/\($v)/", timestamp: $t}' > latest.json
+          jq -n --arg v "$version" --arg t "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '{version: $v, base: "https://files.furfle.com/site/transit/\($v)/", timestamp: $t}' > latest.json
           aws s3 cp latest.json "$site/latest.json" --content-type application/json --cache-control no-cache --endpoint-url "$R2_ENDPOINT" --only-show-errors
           cat latest.json
           # Builds older than the previous one (pages open since may still read it).
